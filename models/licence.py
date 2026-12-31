@@ -97,6 +97,7 @@ class Licence(models.Model):
 
     # Actions to change license state and generate license key if activating
     def action_activate_license(self):
+        self.activation_check()
         for rec in self:
             if not rec.license_key:
                 rec.license_key = rec._generate_key()
@@ -176,7 +177,13 @@ class Licence(models.Model):
                 raise UserError('Only Draft Licence can be Deleted')
         return super().unlink()
 
-    # def activation_check(self):
-    #     for rec in self:
-    #         order = rec.sale_order_id
-    #         if order and order.invoice
+    #pyament check function for activation
+    def activation_check(self):
+        for rec in self:
+            order = rec.sale_order_id
+        if order and order.amount_total:
+            invoices = order.invoice_ids.filtered(lambda i: i.state == 'posted')
+            if not invoices:
+                raise UserError("Confirm an invoice for this order before activating the licence.")
+            if invoices.filtered(lambda i: i.payment_state not in ('paid', 'in_payment')):
+                raise UserError("All confirmed invoices of this order must be paid or in payment.")
