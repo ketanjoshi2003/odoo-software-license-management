@@ -16,7 +16,7 @@ class RevokeWizard(models.TransientModel):
             'revoke_reason': self.reason,
         })
         lic.installation_ids.write({
-            'license_id': False
+            'status': 'removed'
         })
 
         return {'type': 'ir.actions.act_window_close'}

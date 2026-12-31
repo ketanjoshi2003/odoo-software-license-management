@@ -5,3 +5,5 @@ access_installation,access installation,model_dev_software_installation,base.gro
 access_renewal,access renewal,model_dev_software_renewal,base.group_user,1,1,1,1
 access_renew_wizard,access renew wizard,model_dev_software_renew_wizard,base.group_user,1,1,1,1
 access_revoke_wizard,access revoke wizard,model_dev_software_revoke_wizard,base.group_user,1,1,1,1
+access_transfer_wizard, access transfer wizard,model_dev_licence_transfer_wizard,base.group_user,1,1,1,1
+

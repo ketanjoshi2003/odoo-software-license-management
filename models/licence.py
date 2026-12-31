@@ -142,6 +142,21 @@ class Licence(models.Model):
             },
         }
 
+    #transfer wizard action return
+    def transfer(self):
+        return {
+            'name': 'Transfer License',
+            'type': 'ir.actions.act_window',
+            'res_model': 'dev.licence.transfer.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {
+                'default_licence_id': self.id,
+                'default_partner_id': self.partner_id.id,
+            },
+        }
+        
+
     # Generate a unique license key
     def _generate_key(self):
         chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'        # no I, O, 0, 1
@@ -163,7 +178,7 @@ class Licence(models.Model):
     # Override write method to restrict changes to certain fields if not in draft state
     def write(self, vals):
         locked = {'partner_id', 'product_id', 'start_date', 'duration_months'} & set(vals)
-        if locked and not self.env.context.get('renewal'):
+        if locked and not (self.env.context.get('renewal') or self.env.context.get('transfer')):
             for rec in self:
                 if rec.state != 'draft':
                     raise UserError("Only draft licences can change customer, software, start date or duration.")

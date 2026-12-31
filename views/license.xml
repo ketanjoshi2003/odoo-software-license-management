@@ -40,6 +40,7 @@
                     <button name="action_revoke_license" type="object" string="Revoke" invisible="state != 'active'"/>
 
                     <button name="renewal" type="object" string="Renew" class="btn-primary" icon="fa-refresh" invisible="state not in ('active', 'expired')"/>
+                    <button name="transfer" type="object" string="Transfer" class="btn-primary" icon="fa-exchange" invisible="state not in ('active')"/>
 
                 </header>
                 <sheet>
