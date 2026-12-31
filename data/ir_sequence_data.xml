@@ -1,0 +1,10 @@
+<!-- data/ir_sequence_data.xml -->
+<odoo>
+    <record id="seq_dev_software_license" model="ir.sequence">
+        <field name="name">Software License</field>
+        <field name="code">dev.software.licence</field>
+        <field name="prefix">LIC/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

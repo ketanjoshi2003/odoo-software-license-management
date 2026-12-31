@@ -1,0 +1,3 @@
+<odoo>
+    <menuitem id="main_menu" name="Software License Management" sequence="4"/>
+</odoo>

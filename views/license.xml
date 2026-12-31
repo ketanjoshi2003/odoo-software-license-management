@@ -1,0 +1,186 @@
+<odoo>
+    <record id="view_software_licence_tree" model="ir.ui.view">
+        <field name="name">dev.software.licence.list</field>
+        <field name="model">dev.software.licence</field>
+        <field name="arch" type="xml">
+
+            <list string="Software Licences">
+                <field name="reference"/>
+                <field name="license_key"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="product_tmpl_id"/>
+                <field name="version_id"/>
+                <field name="seats"/>
+                <field name="license_type"/>
+                <field name="start_date"/>
+                <field name="expiry_date"/>
+                <field name="days_left"/>
+                <field name="user_id"/>
+                <field name="company_id"/>
+                <field name="used_seats"/>
+                <field name="available_seats"/>
+                <field name="used_status" />
+                <field name="sale_line_id"/>
+                <field name="sale_order_id"/>
+
+            </list>
+        </field>
+    </record>
+
+    <record id="view_software_licence_form" model="ir.ui.view">
+        <field name="name">dev.software.licence.form</field>
+        <field name="model">dev.software.licence</field>
+        <field name="arch" type="xml">
+            <form string="Software Licence">
+                <header>
+                    <field name="state" widget="statusbar"/>
+                    <button name="action_activate_license" type="object" string="Activate" invisible="state != 'draft'"/>
+                    <button name="action_expire_license" type="object" string="Expire" invisible="state != 'active'"/>
+                    <button name="action_revoke_license" type="object" string="Revoke" invisible="state != 'active'"/>
+
+                    <button name="renewal" type="object" string="Renew" class="btn-primary" icon="fa-refresh" invisible="state not in ('active', 'expired')"/>
+
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="reference"/>
+                            <field name="license_key"/>
+                            <field name="partner_id"/>
+                            <field name="product_id"/>
+                            <field name="product_tmpl_id"/>
+                            <field name="version_id"/>
+                            <field name="license_type"/>
+                            <field name="user_id"/>
+                            <field name="duration_months"/>
+                            <field name="company_id"/>
+
+                        </group>
+                        <group>
+
+                            <field name="start_date"/>
+                            <field name="expiry_date"/>
+                            <field name="seats"/>
+                            <field name="days_left"/>
+                            <field name="used_seats"/>
+                            <field name="available_seats"/>
+                            <field name="used_status" decoration-danger="used_status == 'over' or used_status == 'expired'" decoration-success="used_status == 'ok'"/>
+                            <field name="revoke_reason"/>
+                            <field name="sale_line_id"/>
+                            <field name="sale_order_id"/>
+                            <field name="notes"/>
+                            <!-- <field name="state"/> -->
+
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_software_licence_kanban" model="ir.ui.view">
+        <field name="name">dev.software.licence.kanban</field>
+        <field name="model">dev.software.licence</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state">
+                <field name="reference"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="version_id"/>
+                <field name="seats"/>
+                <field name="used_seats"/>
+                <field name="expiry_date"/>
+                <field name="days_left"/>
+                <field name="state"/>
+                <field name="used_status"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <strong>
+                                <field name="reference"/>
+                            </strong>
+                            <field name="state" widget="badge" decoration-success="state == 'active'" decoration-info="state == 'draft'" decoration-warning="state == 'expired'" decoration-danger="state == 'revoked'"/>
+                        </div>
+                        <div>
+                            <field name="partner_id"/>
+                        </div>
+                        <div>
+                            <field name="product_id"/>
+-
+
+                            <field name="version_id"/>
+                        </div>
+                        <div>Seats: <field name="used_seats"/>
+                        <field name="seats"/>
+                    </div>
+                    <div>Expiry: <field name="expiry_date"/>
+                    <field name="days_left"/>
+                </div>
+            </t>
+        </templates>
+    </kanban>
+</field>
+</record>
+
+<record id="view_software_licence_search" model="ir.ui.view">
+<field name="name">dev.software.licence.search</field>
+<field name="model">dev.software.licence</field>
+<field name="arch" type="xml">
+    <search string="Software Licences">
+        <field name="reference"/>
+        <field name="license_key"/>
+        <field name="partner_id"/>
+        <field name="product_id"/>
+        <field name="version_id"/>
+        <field name="user_id"/>
+
+        <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+        <filter name="active" string="Active" domain="[('state', '=', 'active')]"/>
+        <filter name="expired" string="Expired" domain="[('state', '=', 'expired')]"/>
+        <filter name="revoked" string="Revoked" domain="[('state', '=', 'revoked')]"/>
+        <separator/>
+        <filter name="overused" string="Over Used" domain="[('used_status', '=', 'over')]"/>
+        <separator/>
+        <filter name="expiring_soon" string="Expiring in 30 days" domain="[('state', '=', 'active'), ('days_left', '&gt;=', 0), ('days_left', '&lt;=', 30)]"/>
+        <group>
+            <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+            <filter name="group_partner" string="Partner" context="{'group_by': 'partner_id'}"/>
+            <filter name="group_software" string="Software" context="{'group_by': 'product_id'}"/>
+        </group>
+    </search>
+</field>
+</record>
+
+
+
+<record id="action_software_licences" model="ir.actions.act_window">
+<field name="name">Software Licences</field>
+<field name="res_model">dev.software.licence</field>
+<field name="view_mode">list,form,kanban</field>
+</record>
+
+<record id="action_licences_expiring_soon" model="ir.actions.act_window">
+<field name="name">Expiring Soon</field>
+<field name="res_model">dev.software.licence</field>
+<field name="view_mode">list,form,kanban</field>
+<field name="context">{'search_default_expiring_soon': 1}</field>
+
+</record>
+
+<record id="action_licences_overused" model="ir.actions.act_window">
+<field name="name">Overused Licences</field>
+<field name="res_model">dev.software.licence</field>
+<field name="view_mode">list,form,kanban</field>
+<field name="domain">[('used_status', '=', 'over')]</field>
+</record>
+
+
+<menuitem id="menu_software_licences" name="Licences" parent="main_menu" sequence="1"/>
+
+<menuitem id="all_licences" name="All Licences" parent="menu_software_licences" action="action_software_licences"/>
+<menuitem id="expiring_soon_licences" name="Expiring Soon" parent="menu_software_licences" action="action_licences_expiring_soon"/>
+<menuitem id="overused_licences" name="Overused" parent="menu_software_licences" action="action_licences_overused"/>
+
+</odoo>

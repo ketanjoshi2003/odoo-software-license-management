@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_renew_wizard_form" model="ir.ui.view">
+        <field name="name">dev.software.renew.wizard.form</field>
+        <field name="model">dev.software.renew.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Renew Licence">
+                <group>
+                    <field name="licence_id" readonly="1"/>
+                    <field name="months"/>
+                    <field name="new_expiry_date"/>
+                </group>
+                
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+
+            </form>
+        </field>
+    </record>
+</odoo>

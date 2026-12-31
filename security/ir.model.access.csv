@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_software_version,access software version,model_dev_software_version,base.group_user,1,1,1,1
+access_license,access license,model_dev_software_licence,base.group_user,1,1,1,1
+access_installation,access installation,model_dev_software_installation,base.group_user,1,1,1,1
+access_renewal,access renewal,model_dev_software_renewal,base.group_user,1,1,1,1
+access_renew_wizard,access renew wizard,model_dev_software_renew_wizard,base.group_user,1,1,1,1
+access_revoke,access revoke,model_dev_software_revoke_wizard,base.group_user,1,1,1,1
