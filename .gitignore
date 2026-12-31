@@ -1,7 +1,2 @@
 __pycache__/
 *.py[cod]
-*.orig
-*.log
-*.swp
-.idea/
-.vscode/
