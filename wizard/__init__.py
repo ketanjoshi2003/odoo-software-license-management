@@ -1,2 +1,2 @@
 from . import renew_wizard
-from . import revoke
+from . import revoke_wizard

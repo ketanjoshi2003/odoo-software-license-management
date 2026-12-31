@@ -9,7 +9,7 @@
     'data': [
         'security/ir.model.access.csv',
         'wizard/renew_wizard.xml',
-        'wizard/revoke.xml',
+        'wizard/revoke_wizard.xml',
         'views/main_menu.xml',
         'data/ir_sequence_data.xml',
         'views/customer.xml',
