@@ -172,7 +172,7 @@ class Licence(models.Model):
     # Delete licence only in Draft
     def unlink(self):
         for rec in self:
-            if state != 'draft':
+            if rec.state != 'draft':
                 raise UserError('Only Draft Licence can be Deleted')
         return super().unlink()
 
