@@ -153,12 +153,39 @@
 </field>
 </record>
 
+<record id="view_software_licence_graph" model="ir.ui.view">
+<field name="name">dev.software.licence.graph</field>
+<field name="model">dev.software.licence</field>
+<field name="arch" type="xml">
+    <graph string="Licences" type="bar">
+        <field name="product_id"/>
+        <field name="state"/>
+        <field name="seats" type="measure"/>
+        <field name="used_seats" type="measure"/>
+        <field name="available_seats" type="measure"/>
+    </graph>
+</field>
+</record>
+
+<record id="view_software_licence_pivot" model="ir.ui.view">
+<field name="name">dev.software.licence.pivot</field>
+<field name="model">dev.software.licence</field>
+<field name="arch" type="xml">
+    <pivot string="Licences">
+        <field name="product_id" type="row"/>
+        <field name="state" type="col"/>
+        <field name="seats" type="measure"/>
+        <field name="used_seats" type="measure"/>
+        <field name="available_seats" type="measure"/>
+    </pivot>
+</field>
+</record>
 
 
 <record id="action_software_licences" model="ir.actions.act_window">
 <field name="name">Software Licences</field>
 <field name="res_model">dev.software.licence</field>
-<field name="view_mode">list,form,kanban</field>
+<field name="view_mode">list,form,kanban,graph,pivot</field>
 </record>
 
 <record id="action_licences_expiring_soon" model="ir.actions.act_window">
