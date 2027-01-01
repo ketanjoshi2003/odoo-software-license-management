@@ -11,6 +11,8 @@ class Renew(models.TransientModel):
     licence_id = fields.Many2one('dev.software.licence', string='Licence', required=True)
     months = fields.Integer(string='Months', required=True, default=12)
     new_expiry_date = fields.Date(string='New Expiry Date', compute='_compute_new_expiry_date')
+    ammount = fields.Integer(string='Ammount',required=True)
+
 
     # Compute the new expiry date based on the current license's expiry date and the number of months to renew
     def _new_period_start(self, lic):
@@ -34,12 +36,23 @@ class Renew(models.TransientModel):
         lic = self.licence_id
         start = self._new_period_start(lic)
 
+        #create invoice when 
+        self.env['account.move'].create({
+            'move_type': 'out_invoice',
+            'partner_id': self.licence_id.partner_id.id,
+            'invoice_date': fields.Date.today(),
+            'invoice_line_ids': [(0, 0, {
+            'name': 'Licence renewal: %s (%s months)' % (self.licence_id.reference, self.months),
+            'quantity': 1,
+            'price_unit': self.ammount, 
+            })],
+        })
+
         self.env['dev.software.renewal'].create({
             'license_id': lic.id,
             'renewal_date': start,
             'months': self.months,
         })
-
         lic.with_context(renewal=True).write({
             'start_date': start,
             'duration_months': self.months,

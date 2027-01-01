@@ -9,6 +9,7 @@
                     <field name="licence_id" readonly="1"/>
                     <field name="months"/>
                     <field name="new_expiry_date"/>
+                    <field name="ammount"/>
                 </group>
                 
                 <footer>

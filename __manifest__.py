@@ -5,7 +5,7 @@
     'description': '',
     'author': 'Ketan',
     'category': 'Tools',
-    'depends': ['base','product','sale'],
+    'depends': ['base','product','sale','account'],
     'data': [
         'security/ir.model.access.csv',
         'wizard/renew_wizard.xml',
