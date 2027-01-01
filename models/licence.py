@@ -10,7 +10,7 @@ class Licence(models.Model):
     _rec_name = 'reference'
 
     reference = fields.Char(string="Reference", readonly=True, copy=False, tracking=True)
-    license_key = fields.Char(string="License Key", readonly=True, copy=False ,unique=True)
+    license_key = fields.Char(string="License Key", readonly=True, copy=False)
     partner_id = fields.Many2one('res.partner', string="Customer", required=True)
     product_id = fields.Many2one('product.template', string="Product", required=True,domain="[('is_software', '=', True)]")
     product_tmpl_id = fields.Many2one(related='product_id', string="Product Template", store=True, readonly=True)
@@ -103,9 +103,9 @@ class Licence(models.Model):
                 rec.license_key = rec._generate_key()
             rec.state = 'active'
 
-    def action_expire_license(self):
-        for rec in self:
-            rec.state = 'expired'
+    # def action_expire_license(self):
+    #     for rec in self:
+    #         rec.state = 'expired'
                 
     def action_revoke_license(self):
         return {
@@ -202,3 +202,15 @@ class Licence(models.Model):
                 raise UserError("Confirm an invoice for this order before activating the licence.")
             if invoices.filtered(lambda i: i.payment_state not in ('paid', 'in_payment')):
                 raise UserError("All confirmed invoices of this order must be paid or in payment.")
+        
+
+    # models/licence.py
+    @api.model
+    def _cron_expire_licences(self):
+        licences = self.search([
+            ('state', '=', 'active'),
+            ('expiry_date', '!=', False),
+            ('expiry_date', '<', fields.Date.today()),
+        ])
+        licences.write({'state': 'expired'})
+

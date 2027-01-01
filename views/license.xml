@@ -35,12 +35,12 @@
             <form string="Software Licence">
                 <header>
                     <field name="state" widget="statusbar"/>
-                    <button name="action_activate_license" type="object" string="Activate" invisible="state != 'draft'"/>
-                    <button name="action_expire_license" type="object" string="Expire" invisible="state != 'active'"/>
-                    <button name="action_revoke_license" type="object" string="Revoke" invisible="state != 'active'"/>
+                    <button name="action_activate_license" type="object" string="Activate" class="btn-success" invisible="state != 'draft'"/>
+                    <!-- <button name="action_expire_license" type="object" string="Expire" invisible="state != 'active'"/> -->
+                    <button name="action_revoke_license" type="object" string="Revoke" icon="fa-ban" class="btn-danger" invisible="state != 'active'"/>
 
-                    <button name="renewal" type="object" string="Renew" class="btn-primary" icon="fa-refresh" invisible="state not in ('active', 'expired')"/>
-                    <button name="transfer" type="object" string="Transfer" class="btn-primary" icon="fa-exchange" invisible="state not in ('active')"/>
+                    <button name="renewal" type="object" string="Renew"  icon="fa-refresh" class="btn-success" invisible="state not in ('active', 'expired')"/>
+                    <button name="transfer" type="object" string="Transfer" icon="fa-exchange" class="btn-info" invisible="state not in ('active')"/>
 
                 </header>
                 <sheet>
@@ -154,7 +154,7 @@
 </field>
 </record>
 
-<record id="view_software_licence_graph" model="ir.ui.view">
+<!-- <record id="view_software_licence_graph" model="ir.ui.view">
 <field name="name">dev.software.licence.graph</field>
 <field name="model">dev.software.licence</field>
 <field name="arch" type="xml">
@@ -180,7 +180,7 @@
         <field name="available_seats" type="measure"/>
     </pivot>
 </field>
-</record>
+</record> -->
 
 
 <record id="action_software_licences" model="ir.actions.act_window">

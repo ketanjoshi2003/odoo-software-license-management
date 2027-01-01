@@ -41,6 +41,7 @@ class Renew(models.TransientModel):
             'move_type': 'out_invoice',
             'partner_id': self.licence_id.partner_id.id,
             'invoice_date': fields.Date.today(),
+            'license_id': lic.id,
             'invoice_line_ids': [(0, 0, {
             'name': 'Licence renewal: %s (%s months)' % (self.licence_id.reference, self.months),
             'quantity': 1,
