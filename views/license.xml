@@ -39,7 +39,7 @@
                     <!-- <button name="action_expire_license" type="object" string="Expire" invisible="state != 'active'"/> -->
                     <button name="action_revoke_license" type="object" string="Revoke" icon="fa-ban" class="btn-danger" invisible="state != 'active'"/>
 
-                    <button name="renewal" type="object" string="Renew"  icon="fa-refresh" class="btn-success" invisible="state not in ('active', 'expired')"/>
+                    <button name="renewal" type="object" string="Renew" icon="fa-refresh" class="btn-success" invisible="state not in ('active', 'expired')"/>
                     <button name="transfer" type="object" string="Transfer" icon="fa-exchange" class="btn-info" invisible="state not in ('active')"/>
 
                 </header>
@@ -153,35 +153,6 @@
     </search>
 </field>
 </record>
-
-<!-- <record id="view_software_licence_graph" model="ir.ui.view">
-<field name="name">dev.software.licence.graph</field>
-<field name="model">dev.software.licence</field>
-<field name="arch" type="xml">
-    <graph string="Licences" type="bar">
-        <field name="product_id"/>
-        <field name="state"/>
-        <field name="seats" type="measure"/>
-        <field name="used_seats" type="measure"/>
-        <field name="available_seats" type="measure"/>
-    </graph>
-</field>
-</record>
-
-<record id="view_software_licence_pivot" model="ir.ui.view">
-<field name="name">dev.software.licence.pivot</field>
-<field name="model">dev.software.licence</field>
-<field name="arch" type="xml">
-    <pivot string="Licences">
-        <field name="product_id" type="row"/>
-        <field name="state" type="col"/>
-        <field name="seats" type="measure"/>
-        <field name="used_seats" type="measure"/>
-        <field name="available_seats" type="measure"/>
-    </pivot>
-</field>
-</record> -->
-
 
 <record id="action_software_licences" model="ir.actions.act_window">
 <field name="name">Software Licences</field>

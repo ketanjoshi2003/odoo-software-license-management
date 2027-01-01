@@ -1,4 +1,19 @@
 <odoo>
+
+    <record id="view_software_version_tree" model="ir.ui.view">
+        <field name="name">dev.software.version.list</field>
+        <field name="model">dev.software.version</field>
+        <field name="arch" type="xml">
+            <list string="Software Versions">
+                <field name="name"/>
+                <field name="product_tmpl_id"/>
+                <field name="release_date"/>
+                <field name="support_end_date"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
     <record id="view_software_version_form" model="ir.ui.view">
         <field name="name">dev.software.version.form</field>
         <field name="model">dev.software.version</field>
@@ -16,19 +31,7 @@
             </form>
         </field>
     </record>
-    <record id="view_software_version_tree" model="ir.ui.view">
-        <field name="name">dev.software.version.list</field>
-        <field name="model">dev.software.version</field>
-        <field name="arch" type="xml">
-            <list string="Software Versions" editable="bottom">
-                <field name="name"/>
-                <field name="product_tmpl_id"/>
-                <field name="release_date"/>
-                <field name="support_end_date"/>
-                <field name="active"/>
-            </list>
-        </field>
-    </record>
+
     <record id="action_software_versions" model="ir.actions.act_window">
         <field name="name">Software Versions</field>
         <field name="res_model">dev.software.version</field>

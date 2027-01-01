@@ -4,6 +4,7 @@ from dateutil.relativedelta import relativedelta
 class Renewal(models.Model):
     _name = 'dev.software.renewal'
     _description = 'Software Renewal'
+    _rec_name='license_id'
 
     license_id = fields.Many2one('dev.software.licence', string="License", required=True, ondelete="cascade")
     partner_id = fields.Many2one('res.partner', string="Customer", related='license_id.partner_id', store=True, readonly=True)
